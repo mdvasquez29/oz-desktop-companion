@@ -1,0 +1,464 @@
+.oz-companion {
+  --oz-size: 160px;
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  width: min(100%, 360px);
+}
+
+.oz-companion--compact {
+  --oz-size: 118px;
+}
+
+.oz-companion-character {
+  position: relative;
+  width: var(--oz-size);
+  height: var(--oz-size);
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: default;
+  animation: oz-companion-float 3.2s ease-in-out infinite;
+}
+
+.oz-companion-animation-layer {
+  position: absolute;
+  inset: 0;
+  display: block;
+  transform-origin: 50% 72%;
+}
+
+.oz-companion--dragging .oz-companion-character,
+.oz-companion--dragging .oz-companion-body,
+.oz-companion--dragging .oz-companion-shadow {
+  animation: none !important;
+}
+
+button.oz-companion-character {
+  cursor: pointer;
+  -webkit-app-region: no-drag;
+}
+
+.oz-companion-body {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 0 10px rgba(72, 214, 255, 0.55))
+    drop-shadow(0 0 22px rgba(75, 126, 255, 0.28));
+}
+
+.oz-companion--thinking .oz-companion-body {
+  animation: oz-companion-think 0.85s ease-in-out infinite alternate;
+}
+
+.oz-companion--happy .oz-companion-body {
+  animation: oz-companion-happy 1.8s ease-in-out infinite;
+}
+
+.oz-companion--concerned .oz-companion-body {
+  filter: drop-shadow(0 0 10px rgba(119, 183, 255, 0.45));
+}
+
+.oz-companion-action--greeting .oz-companion-character,
+.oz-companion-action--greeting .oz-companion-body,
+.oz-companion-action--greeting .oz-companion-shadow,
+.oz-companion-action--greeting .oz-companion-sparkle {
+  animation: none;
+}
+
+.oz-companion-action--dance .oz-companion-character {
+  animation: oz-companion-dance 0.5s ease-in-out infinite;
+}
+
+.oz-companion-action--reminder .oz-companion-character {
+  animation: oz-companion-reminder 0.75s ease-in-out infinite;
+}
+
+.oz-companion-action--sleeping {
+  opacity: 0.86;
+}
+
+.oz-companion-action--sleeping .oz-companion-character,
+.oz-companion-action--sleeping .oz-companion-body,
+.oz-companion-action--sleeping .oz-companion-sparkle,
+.oz-companion-action--sleeping .oz-companion-shadow {
+  animation: none;
+}
+
+.oz-companion-action--sleeping .oz-companion-body {
+  filter: saturate(0.62) brightness(0.82) drop-shadow(0 0 7px rgba(72, 174, 220, 0.32));
+}
+
+.oz-companion-action--sleeping .oz-companion-sparkle {
+  display: none;
+}
+
+.oz-companion-action--awake .oz-companion-character { animation: oz-companion-awake .9s ease-out 1; }
+.oz-companion-action--hug .oz-companion-character { animation: oz-companion-hug 1.35s ease-in-out 2; filter: brightness(1.08) saturate(1.16); }
+
+.oz-companion-action--angry .oz-companion-character {
+  animation: oz-companion-angry 0.36s ease-in-out 4;
+  filter: saturate(1.35) hue-rotate(315deg);
+}
+
+.oz-companion-action--nervous .oz-companion-character {
+  animation: oz-companion-nervous 0.3s ease-in-out 5;
+}
+
+.oz-companion-action--cool .oz-companion-character {
+  animation: oz-companion-cool 1.4s ease-in-out 2;
+  filter: saturate(1.25) contrast(1.08);
+}
+
+.oz-companion-action--shy .oz-companion-character {
+  animation: oz-companion-shy 1.7s ease-in-out 2;
+}
+
+.oz-companion-action--tired .oz-companion-character {
+  animation: oz-companion-tired 2.2s ease-in-out 2;
+  filter: saturate(0.72);
+}
+
+.oz-companion-action--surprised .oz-companion-character { animation: oz-companion-surprised 0.7s ease-out 2; }
+.oz-companion-action--proud .oz-companion-character { animation: oz-companion-proud 1.1s ease-in-out 2; filter: brightness(1.12) saturate(1.25); }
+.oz-companion-action--playful .oz-companion-character { animation: oz-companion-playful 0.9s ease-in-out 2; }
+.oz-companion-action--focused .oz-companion-character { animation: oz-companion-focused 1.5s ease-in-out 2; filter: contrast(1.12); }
+.oz-companion-action--embarrassed .oz-companion-character { animation: oz-companion-embarrassed 1.1s ease-in-out 2; filter: hue-rotate(325deg) saturate(1.2); }
+.oz-companion-action--confused .oz-companion-character { animation: oz-companion-confused 1s ease-in-out 2; }
+.oz-companion-action--grounded .oz-companion-character { animation: oz-companion-grounded 2.4s ease-in-out 2; filter: drop-shadow(0 0 18px rgba(103, 236, 170, 0.65)); }
+.oz-companion-action--sprout .oz-companion-character { animation: oz-companion-sprout 0.85s ease-out 3; filter: drop-shadow(0 0 16px rgba(118, 242, 162, 0.72)); }
+.oz-companion-action--reflective .oz-companion-character { animation: oz-companion-reflective 2s ease-in-out 2; }
+.oz-companion-action--release .oz-companion-character { animation: oz-companion-release 2s ease-out 1; opacity: 0.88; }
+.oz-companion-action--grow .oz-companion-character { animation: oz-companion-grow 0.9s ease-in-out 3; filter: saturate(1.3) brightness(1.12); }
+
+/* Every manually triggered temporary emote owns exactly a two-second window.
+   Two one-second cycles finish at the neutral keyframe before state restoration. */
+.oz-companion-action--dance .oz-companion-character,
+.oz-companion-action--angry .oz-companion-character,
+.oz-companion-action--nervous .oz-companion-character,
+.oz-companion-action--cool .oz-companion-character,
+.oz-companion-action--shy .oz-companion-character,
+.oz-companion-action--tired .oz-companion-character,
+.oz-companion-action--surprised .oz-companion-character,
+.oz-companion-action--proud .oz-companion-character,
+.oz-companion-action--playful .oz-companion-character,
+.oz-companion-action--focused .oz-companion-character,
+.oz-companion-action--embarrassed .oz-companion-character,
+.oz-companion-action--hug .oz-companion-character,
+.oz-companion-action--confused .oz-companion-character,
+.oz-companion-action--grounded .oz-companion-character,
+.oz-companion-action--sprout .oz-companion-character,
+.oz-companion-action--reflective .oz-companion-character,
+.oz-companion-action--release .oz-companion-character,
+.oz-companion-action--grow .oz-companion-character {
+  animation-duration: 1s;
+  animation-iteration-count: 2;
+}
+
+.oz-companion-accessory {
+  position: absolute;
+  z-index: 5;
+  display: block;
+  pointer-events: none;
+}
+
+
+
+
+
+
+
+
+
+
+.oz-companion-accessory--hug { right: 16%; bottom: 30%; color: #ff91bb; font-size: 25px; filter: drop-shadow(0 0 6px rgba(255,145,187,.75)); animation: oz-hug-heart 1.35s ease-in-out 2; }
+
+.oz-awake-sparkle { position: absolute; z-index: 5; right: 13%; top: 22%; color: #fff4a3; font-size: 22px; filter: drop-shadow(0 0 7px #fff4a3); animation: oz-awake-sparkle .9s ease-out 1; }
+
+.oz-companion-shadow {
+  position: absolute;
+  z-index: 1;
+  left: 22%;
+  right: 22%;
+  bottom: 5%;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(43, 83, 151, 0.24);
+  filter: blur(6px);
+  animation: oz-companion-shadow 3.2s ease-in-out infinite;
+}
+
+.oz-companion-sparkle {
+  position: absolute;
+  z-index: 3;
+  width: 5px;
+  height: 5px;
+  border-radius: 1px;
+  background: #7feaff;
+  box-shadow: 0 0 8px #6fe7ff;
+  animation: oz-companion-sparkle 2.8s ease-in-out infinite;
+}
+
+.oz-companion-sparkle--one {
+  top: 28%;
+  left: 7%;
+}
+
+.oz-companion-sparkle--two {
+  right: 8%;
+  bottom: 34%;
+  animation-delay: 1.35s;
+}
+
+.oz-companion-bubble {
+  position: relative;
+  z-index: 4;
+  width: min(320px, calc(100vw - 32px));
+  max-width: 320px;
+  overflow: visible;
+  border: 1.5px solid rgba(111, 167, 255, 0.42);
+  border-radius: 19px 19px 19px 7px;
+  padding: 13px 12px 13px 15px;
+  color: #eef7ff;
+  background: rgba(20, 27, 56, 0.97);
+  box-shadow: 0 12px 30px rgba(10, 15, 40, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 14px;
+  font-weight: 520;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  transition: width 160ms ease, max-width 160ms ease, border-radius 160ms ease, box-shadow 160ms ease;
+}
+
+.oz-companion-bubble--expanded {
+  width: min(460px, calc(100vw - 32px));
+  max-width: 460px;
+  border-radius: 21px 21px 21px 7px;
+  box-shadow: 0 16px 38px rgba(10, 15, 40, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.oz-companion-bubble-text {
+  display: block;
+  max-height: 150px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding-right: 31px;
+  scrollbar-gutter: stable;
+  overscroll-behavior: contain;
+}
+
+.oz-companion-bubble--expanded .oz-companion-bubble-text {
+  max-height: 355px;
+}
+
+.oz-companion-bubble-text::-webkit-scrollbar {
+  width: 6px;
+}
+
+.oz-companion-bubble-text::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(112, 142, 205, 0.42);
+}
+
+.oz-companion-bubble-toggle {
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 0;
+  border-radius: 50%;
+  color: #53658b;
+  background: rgba(99, 119, 166, 0.1);
+  cursor: pointer;
+  -webkit-app-region: no-drag;
+}
+
+.oz-companion-bubble-toggle:hover {
+  background: rgba(99, 119, 166, 0.2);
+}
+
+.oz-companion-bubble::after {
+  content: '';
+  position: absolute;
+  left: 31px;
+  bottom: -7px;
+  width: 13px;
+  height: 13px;
+  border-right: 1.5px solid rgba(111, 167, 255, 0.42);
+  border-bottom: 1.5px solid rgba(111, 167, 255, 0.42);
+  background: rgba(22, 28, 60, 0.96);
+  transform: rotate(45deg);
+}
+
+.oz-companion-bubble--concerned {
+  border-color: rgba(255, 173, 187, 0.48);
+}
+
+@keyframes oz-companion-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-1deg);
+  }
+
+  50% {
+    transform: translateY(-9px) rotate(1deg);
+  }
+}
+
+@keyframes oz-companion-shadow {
+  0%,
+  100% {
+    opacity: 0.8;
+    transform: scaleX(1);
+  }
+
+  50% {
+    opacity: 0.45;
+    transform: scaleX(0.82);
+  }
+}
+
+@keyframes oz-companion-think {
+  to {
+    transform: rotate(1.5deg) scale(1.015);
+  }
+}
+
+@keyframes oz-companion-happy {
+  50% {
+    transform: translateY(-3px) scale(1.025);
+  }
+}
+
+@keyframes oz-companion-sparkle {
+  0%,
+  70%,
+  100% {
+    opacity: 0;
+    transform: scale(0.4) rotate(0);
+  }
+
+  82% {
+    opacity: 1;
+    transform: scale(1) rotate(45deg);
+  }
+}
+
+@keyframes oz-companion-dance {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-8deg) scale(1);
+  }
+
+  50% {
+    transform: translateY(-18px) rotate(8deg) scale(1.06);
+  }
+}
+
+@keyframes oz-companion-reminder {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+
+  50% {
+    transform: translateY(-12px) scale(1.08);
+  }
+}
+
+@keyframes oz-companion-angry {
+  0%,
+  100% {
+    transform: translateX(-2px) rotate(-2deg);
+  }
+
+  50% {
+    transform: translateX(2px) rotate(2deg);
+  }
+}
+
+@keyframes oz-companion-nervous {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+
+  50% {
+    transform: translate(2px, -1px);
+  }
+}
+
+@keyframes oz-companion-cool {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-3deg);
+  }
+
+  50% {
+    transform: translateY(-5px) rotate(2deg) scale(1.025);
+  }
+}
+
+@keyframes oz-companion-shy {
+  0%,
+  100% {
+    transform: translateX(0) scale(1);
+  }
+
+  50% {
+    transform: translateX(8px) scale(0.96) rotate(3deg);
+  }
+}
+
+@keyframes oz-companion-tired {
+  0%,
+  100% {
+    transform: translateY(0) scaleY(1);
+  }
+
+  50% {
+    transform: translateY(8px) scaleY(0.92);
+  }
+}
+
+@keyframes oz-companion-surprised { 50% { transform: translateY(-8px) scale(1.07); } }
+@keyframes oz-companion-proud { 50% { transform: translateY(-7px) scale(1.08) rotate(2deg); } }
+@keyframes oz-companion-playful { 25% { transform: translateX(-5px) rotate(-4deg); } 75% { transform: translateX(5px) rotate(4deg); } }
+@keyframes oz-companion-focused { 50% { transform: translateY(-3px) scale(0.98); } }
+@keyframes oz-companion-embarrassed { 50% { transform: translateX(7px) rotate(3deg) scale(0.97); } }
+@keyframes oz-companion-confused { 33% { transform: rotate(-4deg); } 66% { transform: rotate(4deg); } }
+@keyframes oz-companion-grounded { 50% { transform: translateY(3px) scale(1.03); } }
+@keyframes oz-companion-sprout { 50% { transform: translateY(-8px) scale(1.04); } }
+@keyframes oz-companion-reflective { 50% { transform: translateY(-4px) rotate(3deg) scale(0.98); } }
+@keyframes oz-companion-release { 100% { transform: translateY(-8px) scale(0.95); opacity: 0.75; } }
+@keyframes oz-companion-grow { 25% { transform: translateY(-8px) rotate(-3deg); } 75% { transform: translateY(-5px) rotate(3deg); } }
+
+
+
+
+@keyframes oz-accessory-pulse { from { opacity: .8; transform: scale(.82); } to { opacity: 0; transform: scale(1.35); } }
+@keyframes oz-accessory-held-heart { 50% { transform: translateY(-2px) scale(1.08); } }
+
+@keyframes oz-companion-awake { 45% { transform: translateY(-7px) scale(1.035); } }
+@keyframes oz-awake-sparkle { 0% { opacity: 0; transform: scale(.4) rotate(0); } 45% { opacity: 1; } 100% { opacity: 0; transform: scale(1.15) rotate(45deg); } }
+@keyframes oz-companion-hug { 50% { transform: translateY(-2px) scale(1.07, 1.04); } }
+@keyframes oz-hug-heart { 0%, 100% { opacity: 0; transform: scale(.7); } 45%, 70% { opacity: 1; transform: scale(1.08); } }
+
+
+@media (prefers-reduced-motion: reduce) {
+  .oz-companion-character,
+  .oz-companion-body,
+  .oz-companion-shadow,
+  .oz-companion-sparkle {
+    animation: none;
+  }
+}

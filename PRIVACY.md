@@ -1,0 +1,13 @@
+# Data boundaries
+
+The main process selects ~/Library/Application Support/Oz Portfolio/demo or /local before constructing windows. Each contains workspace.sqlite, possible journal files and Electron session storage. Smoke tests instead create oz-check-* directories under the system temporary directory. They contain test data only. Demo edits persist; do not enter sensitive information for a presentation.
+
+The application does not load another installation's database, environment file or OAuth tokens. Isolation comes from separate paths, not a separate operating-system account. The Electron main process still runs with the current user's filesystem permissions. A restrictive profile directory is not encryption. Local backup software may copy these files.
+
+Tasks, reminder history, notes, explicit facts, prior fact versions, taught phrases, examples and rules may persist. A memory marked forgotten is archived, not securely erased. Reset clears the visual response, not stored records. There is no general chat transcript saved by this version, but a message may become a stored fact or example. The UI stores panel choices locally. Pointer avoidance reads pointer position while active; it does not capture screen contents.
+
+Demo has no model calls, live mail, calendar writes or native reminder notifications. Its simulated calendar and email are fixtures, not an AI simulation. Local reminders may show task text in a system notification. Without a running process reminders cannot fire; due items are checked again at startup.
+
+In Local mode only, /gemini sends the question after the prefix, the persona instruction and the API credential to Google's HTTPS endpoint. /local sends a question and instruction to a local Ollama endpoint. Use a trusted local service and a locally installed model. Provider retention, logging, model availability and any forwarding by that service are outside Oz's control. No notes, profile or memory search results are automatically appended. Installation and packaging may download dependencies. This is not a guarantee that the OS or framework never uses networking.
+
+The renderer loads bundled files, with context isolation, sandboxing, no Node integration, CSP, blocked web navigation, network request filtering and denied renderer permission requests. IPC checks the expected window, main frame, document path, role and payload. Model replies are displayed as text, never run. The public candidate omits OAuth, account tokens, external-action approvals and their handlers entirely. It is not a security-certified product. Review dependencies before release; do not include real user data in bug reports.

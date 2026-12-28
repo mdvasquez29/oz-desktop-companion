@@ -1,0 +1,537 @@
+:root {
+  color-scheme: dark;
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: transparent !important;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.oz-desktop-creature {
+  position: relative;
+  display: grid;
+  place-items: end center;
+  width: 100%;
+  height: 100%;
+  padding: 12px 16px 12px;
+  background: transparent;
+  -webkit-app-region: drag;
+}
+
+.oz-desktop-creature .oz-companion {
+  width: 100%;
+  max-width: 520px;
+}
+
+.oz-desktop-creature .oz-companion-character {
+  --oz-size: 180px;
+  cursor: grab;
+  -webkit-app-region: drag;
+}
+
+.oz-desktop-creature .oz-companion-character:active {
+  cursor: grabbing;
+}
+
+.oz-desktop-creature .oz-companion-bubble {
+  max-width: 320px;
+  margin-bottom: -2px;
+  border: 2px solid #243154;
+  border-radius: 20px 20px 20px 7px;
+  color: #1c2948;
+  background: rgba(250, 252, 255, 0.98);
+  box-shadow: 3px 4px 0 rgba(23, 32, 64, 0.18), 0 12px 28px rgba(23, 32, 64, 0.16);
+  font-weight: 540;
+  -webkit-app-region: no-drag;
+}
+
+.oz-desktop-creature .oz-companion-bubble--expanded {
+  max-width: 460px;
+}
+
+.oz-desktop-creature .oz-companion-bubble::after {
+  left: auto;
+  right: 48px;
+  bottom: -9px;
+  width: 15px;
+  height: 15px;
+  border-right: 2px solid #243154;
+  border-bottom: 2px solid #243154;
+  background: rgba(250, 252, 255, 0.98);
+}
+
+.oz-desktop-drag-region {
+  position: absolute;
+  inset: 0;
+}
+
+.oz-desktop-bar {
+  position: relative;
+  display: grid;
+  align-items: end;
+  width: 100%;
+  height: 100%;
+  padding: 9px 4px 4px;
+  background: transparent;
+}
+
+.oz-desktop-bar-drag {
+  position: absolute;
+  z-index: 2;
+  top: auto;
+  bottom: 57px;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 74px;
+  height: 11px;
+  border-radius: 999px;
+  color: rgba(211, 220, 255, 0.82);
+  background: rgba(75, 88, 139, 0.82);
+  font-size: 0;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transform: translateX(-50%);
+  -webkit-app-region: drag;
+}
+
+.oz-desktop-bar-drag svg {
+  width: 18px;
+  height: 8px;
+}
+
+.oz-desktop-chat-form {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr) auto auto;
+  gap: 7px;
+  width: 100%;
+  border: 1px solid rgba(112, 142, 255, 0.62);
+  border-radius: 20px;
+  padding: 7px;
+  background:
+    radial-gradient(circle at 80% 20%, rgba(91, 83, 209, 0.2), transparent 35%),
+    rgba(13, 19, 48, 0.96);
+  box-shadow: 0 15px 42px rgba(9, 14, 43, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(16px);
+  -webkit-app-region: no-drag;
+}
+
+.oz-desktop-bar--day {
+  grid-template-rows: minmax(0, 1fr) auto;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.oz-desktop-bar--day .oz-desktop-chat-form {
+  align-self: end;
+}
+
+.oz-day-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid rgba(112, 142, 255, 0.62);
+  border-radius: 24px;
+  padding: 18px;
+  color: #eef5ff;
+  background:
+    radial-gradient(circle at 80% 0%, rgba(99, 91, 223, 0.22), transparent 34%),
+    rgba(13, 19, 48, 0.97);
+  box-shadow: 0 16px 50px rgba(7, 11, 34, 0.45);
+  backdrop-filter: blur(18px);
+  -webkit-app-region: no-drag;
+}
+
+.oz-day-panel > header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  min-height: 42px;
+  -webkit-app-region: drag;
+  cursor: grab;
+  user-select: none;
+}
+
+.oz-day-panel > header:active {
+  cursor: grabbing;
+}
+
+.oz-day-title-drag {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  gap: 0 8px;
+  min-width: 190px;
+  min-height: 40px;
+  padding: 2px 10px 4px 2px;
+  color: #8ca7ff;
+  -webkit-app-region: drag;
+}
+
+.oz-day-title-drag h1 {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+
+.oz-day-title-drag > span {
+  grid-column: 1;
+  grid-row: 2;
+  width: max-content;
+  color: #8798c8;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.oz-day-title-drag svg {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.oz-day-panel h1 {
+  margin: 3px 0 0;
+  font-size: 24px;
+}
+
+.oz-day-eyebrow {
+  color: #8ca7ff;
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.oz-day-panel button {
+  border: 0;
+  color: #dfe8ff;
+  background: rgba(255, 255, 255, 0.07);
+  cursor: pointer;
+}
+
+.oz-day-panel header button,
+.oz-day-task-actions button {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+}
+
+.oz-day-header-actions {
+  display: flex;
+  gap: 6px;
+  -webkit-app-region: no-drag;
+}
+
+.oz-settings-panel {
+  display: grid;
+  gap: 12px;
+  overflow-y: auto;
+  max-height: calc(100% - 70px);
+}
+
+.oz-settings-panel h2,
+.oz-settings-panel p {
+  margin: 0;
+}
+
+.oz-settings-panel p {
+  color: #aebce4;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.oz-day-panel nav {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  margin-bottom: 14px;
+}
+
+.oz-day-panel nav button {
+  border-radius: 999px;
+  padding: 7px 12px;
+  font-size: 11px;
+  font-weight: 750;
+  text-transform: capitalize;
+}
+.oz-day-panel nav button.is-active {
+  color: white;
+  background: #6277ff;
+}
+
+.oz-primary-tabs { align-items: center; }
+.oz-primary-tabs button { min-width: 82px; }
+.oz-primary-tabs select { margin-left: auto; border: 1px solid rgba(130,157,255,.25); border-radius: 999px; padding: 7px 12px; color: #cbd8f4; background: rgba(255,255,255,.06); font-size: 11px; }
+
+.oz-reminder-quick-add,
+.oz-note-quick-add {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 7px;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  border: 1px solid rgba(113,157,255,.24);
+  border-radius: 14px;
+  padding: 9px;
+  background: rgba(18,25,52,.97);
+}
+.oz-reminder-quick-add input, .oz-note-quick-add textarea, .oz-note-card input, .oz-note-card textarea { min-width: 0; border: 1px solid rgba(140,170,255,.2); border-radius: 9px; padding: 8px; color: #eef4ff; outline: none; background: rgba(255,255,255,.055); resize: vertical; }
+.oz-reminder-quick-add button, .oz-note-quick-add button, .oz-note-card footer button { border-radius: 9px; padding: 8px 11px; }
+.oz-reminder-quick-add button:disabled, .oz-note-quick-add button:disabled, .oz-note-card button:disabled { opacity: .38; cursor: default; }
+.oz-notes-panel { display: grid; align-content: start; gap: 9px; min-height: 0; overflow-y: auto; }
+.oz-note-quick-add { grid-template-columns: auto minmax(0,1fr) auto; }
+.oz-note-card { display: grid; gap: 7px; border: 1px solid rgba(130,157,255,.2); border-radius: 14px; padding: 10px; background: rgba(255,255,255,.045); }
+.oz-note-card input { font-weight: 750; }
+.oz-note-card footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; color: #8f9cbe; font-size: 10px; }
+.oz-note-card footer div { display: flex; gap: 5px; }
+.oz-note-card footer .oz-note-delete { display: grid; place-items: center; padding: 8px; color: #ffc0c8; }
+
+.oz-day-task-list {
+  display: grid;
+  flex: 1;
+  min-height: 0;
+  align-content: start;
+  gap: 8px;
+  max-height: calc(100% - 100px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+
+.oz-today-overview { display: grid; gap: 9px; margin-bottom: 4px; }
+.oz-today-title { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.oz-today-title span, .oz-workspace-section-title, .oz-today-anchors header span { color: #8feaff; font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.oz-today-title strong { color: #dce7ff; font-size: .78rem; font-weight: 600; }
+.oz-today-focus { display: grid; gap: 4px; border: 1px solid rgba(130,157,255,.34); border-radius: 15px; padding: 12px; background: linear-gradient(135deg, rgba(98,119,255,.2), rgba(105,78,180,.1)); }
+.oz-today-focus span { color: #aebcff; font-size: .65rem; font-weight: 800; text-transform: uppercase; }
+.oz-today-focus small, .oz-today-clear, .oz-today-anchors small, .oz-today-anchor small { color: #9eacd0; font-size: .7rem; }
+.oz-today-clear { margin: 0; }
+.oz-workspace-section-title { margin: 4px 0 0; }
+.oz-workspace-empty-line { margin: 0; border: 1px dashed rgba(137,160,219,.22); border-radius: 11px; padding: 9px 10px; color: #8f9cbe; font-size: .72rem; }
+.oz-today-anchors { display: grid; gap: 7px; margin-top: 8px; }
+.oz-today-anchors header { display: flex; align-items: end; justify-content: space-between; gap: 12px; margin: 0; }
+.oz-today-anchors header > div { display: grid; gap: 2px; }
+.oz-today-anchors header strong { font-size: .82rem; }
+.oz-today-anchor { display: flex; align-items: flex-start; gap: 9px; border: 1px solid rgba(111,235,174,.25); border-radius: 12px; padding: 10px; background: rgba(35,74,65,.22); cursor: pointer; }
+.oz-today-anchor input { width: 17px; height: 17px; margin: 1px 0 0; accent-color: #66d69d; }
+.oz-today-anchor > span { display: grid; gap: 3px; min-width: 0; }
+.oz-today-anchor strong { font-size: .78rem; line-height: 1.35; }
+
+.oz-day-calendar {
+  display: grid;
+  gap: 7px;
+  margin-bottom: 12px;
+}
+
+.oz-day-calendar h2 {
+  margin: 0 0 2px;
+  color: #8feaff;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.oz-day-calendar-event {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 10px;
+  border: 1px solid rgba(102, 213, 255, 0.2);
+  border-radius: 12px;
+  background: rgba(70, 145, 210, 0.1);
+}
+
+.oz-day-calendar-event div {
+  display: grid;
+  gap: 2px;
+}
+
+.oz-day-calendar-event span {
+  color: rgba(230, 242, 255, 0.65);
+  font-size: 0.72rem;
+}
+
+.oz-day-task {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-left: 3px solid #65718f;
+  border-radius: 14px;
+  padding: 11px 12px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.oz-task-quick-add {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 7px;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  border: 1px solid rgba(113, 157, 255, .24);
+  border-radius: 14px;
+  padding: 8px;
+  background: rgba(18, 25, 52, .96);
+  backdrop-filter: blur(16px);
+}
+
+.oz-task-quick-add input,
+.oz-task-quick-add select,
+.oz-task-day-select {
+  min-width: 0;
+  border: 1px solid rgba(140, 170, 255, .22);
+  border-radius: 9px;
+  padding: 8px;
+  color: #eef4ff;
+  outline: none;
+  background: rgba(255, 255, 255, .06);
+}
+
+.oz-task-quick-add button { border-radius: 9px; padding: 0 13px; color: #101731; background: #8feaff; font-weight: 800; }
+.oz-task-quick-add button:disabled { opacity: .38; cursor: default; }
+.oz-task-day-select { width: max-content; max-width: 210px; padding: 4px 7px; color: #b9c8ef; font-size: 10px; }
+
+.oz-day-task.oz-priority-high {
+  border-left-color: #ff8299;
+}
+
+.oz-day-task.oz-priority-medium {
+  border-left-color: #ffc66e;
+}
+
+.oz-day-task-copy {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.oz-day-task-copy strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.oz-day-task-copy span {
+  color: #9da9ce;
+  font-size: 11px;
+  text-transform: capitalize;
+}
+
+.oz-day-task-actions {
+  display: flex;
+  gap: 5px;
+}
+
+.oz-day-empty {
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+  padding: 50px 20px;
+  color: #aab6d8;
+  text-align: center;
+}
+
+.oz-desktop-chat-form input {
+  min-width: 0;
+  border: 0;
+  padding: 11px 8px;
+  color: #f4f7ff;
+  outline: none;
+  background: transparent;
+}
+
+.oz-desktop-chat-form input::placeholder {
+  color: #8a94b8;
+}
+
+.oz-desktop-chat-form button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  min-height: 44px;
+  border: 0;
+  border-radius: 14px;
+  color: #aebee8;
+  background: rgba(255, 255, 255, 0.07);
+  cursor: pointer;
+}
+
+.oz-desktop-chat-form .oz-desktop-send {
+  color: white;
+  background: linear-gradient(135deg, #6277ff, #8a62ee);
+}
+
+.oz-desktop-chat-form button:disabled {
+  cursor: not-allowed;
+  opacity: 0.42;
+}
+
+.oz-desktop-bar--collapsed {
+  justify-items: center;
+}
+
+.oz-desktop-chat-reopen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: end;
+  gap: 7px;
+  width: 132px;
+  min-height: 48px;
+  border: 1px solid rgba(112, 142, 255, 0.62);
+  border-radius: 999px;
+  color: #eef5ff;
+  background: rgba(13, 19, 48, 0.96);
+  box-shadow: 0 12px 32px rgba(9, 14, 43, 0.34);
+  font-weight: 780;
+  cursor: pointer;
+  -webkit-app-region: no-drag;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.oz-settings-panel select {
+  color: #f0f5ff;
+  background: #242946;
+  border: 1px solid #565f87;
+  border-radius: 8px;
+  padding: 10px;
+  -webkit-app-region: no-drag;
+}
