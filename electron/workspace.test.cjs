@@ -6,6 +6,15 @@ const os = require('node:os')
 const { openWorkspace } = require('./workspace.cjs')
 const { valid } = require('./validation.cjs')
 
+test('help describes actual capabilities and the active mode honestly', async t => {
+  const {workspace: demo} = fixture(t, true)
+  const {workspace: local} = fixture(t, false)
+  assert.match(await demo.answer('Oz help'), /fictional/)
+  assert.match(await demo.answer('What can you do?'), /Oz dance/)
+  assert.match(await local.answer('help'), /Local mode/)
+  assert.doesNotMatch(await local.answer('help'), /You’re in Demo mode/)
+})
+
 test('color preference recall survives closing and reopening the workspace', async t => {
   const { workspace, file } = fixture(t, false)
   await workspace.answer('Remember that I like purple')

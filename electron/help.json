@@ -1,0 +1,7 @@
+{
+  "intro": "Hi, I’m Oz! 💙\n\nI’m a little desktop companion with a playful side. Try “Oz dance,” “Oz be happy,” “Oz be angry,” “Oz hug,” or “Oz sleep.”\n\nI can also:\n• Remember facts you explicitly teach me.\n• Learn your custom responses.\n• Organize tasks, save notes and set reminders.\n• Brief you on your local workspace.\n\nTry “Remember that I like purple” or “Remind me in two minutes to stretch.”",
+  "demo": "You’re in Demo mode: tasks, memory, notes and reminders really work. The calendar and inbox examples are fictional, and no AI service is connected.",
+  "local": "You’re in Local mode: your workspace starts empty. Optional /gemini and /local commands request model responses when configured. Without those commands, processing stays local.",
+  "outro": "Optional Gemini and Ollama support is available in Local mode. Live Gmail and Calendar connections are not included in this public release.\n\nOpen my workspace to explore, or ask “help.”",
+  "about": "Oz’s original prototype explored Gmail and Google Calendar integrations, including human-approved actions. This portfolio edition focuses on a credential-free, local-first companion experience."
+}

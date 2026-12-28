@@ -13,6 +13,7 @@ const { stripOzAddress } = require('./intelligence/addressing.cjs')
 const { normalizeLanguage } = require('./intelligence/languageNormalizer.cjs')
 const { localDateString } = require('./day/naturalLanguageTaskParser.cjs')
 const { askModel } = require('./models/provider.cjs')
+const help = require('./help.json')
 
 function openWorkspace(file, demo, provider = askModel) {
   const tasks = new TaskStore(file)
@@ -49,6 +50,7 @@ function openWorkspace(file, demo, provider = askModel) {
       return provider(model[1].toLowerCase(), model[2], edition)
     }
     const message = normalizeLanguage(stripOzAddress(raw))
+    if (/^(?:help|what can you do|show help)[?.!]*$/i.test(message)) return [help.intro, demo ? help.demo : help.local, help.outro].join('\n\n')
     const route = routeIntent(understandMessage(message))
     if (route.handler === 'day') {
       const reminder = answerDayRequest(message, tasks, language)

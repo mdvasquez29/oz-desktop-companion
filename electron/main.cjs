@@ -635,6 +635,12 @@ app.whenReady().then(() => {
   session.defaultSession.setPermissionCheckHandler(() => false)
   session.defaultSession.webRequest.onBeforeRequest({urls:['http://*/*','https://*/*','ws://*/*','wss://*/*']}, (_details, cb) => cb({cancel:true}))
   workspace = openWorkspace(path.join(root, 'workspace.sqlite'), demo)
+  const welcomeMarker = path.join(root, 'welcome-v1')
+  if (!smoke && !fs.existsSync(welcomeMarker)) {
+    const help = require('./help.json')
+    currentOzState = {state:'idle', message:[help.intro, demo ? help.demo : help.local, help.outro].join('\n\n'), userMessage:''}
+    fs.writeFileSync(welcomeMarker, 'shown', {mode:0o600})
+  }
   taskStore = workspace.tasks
   noteStore = workspace.notes
   createDesktopWindows()

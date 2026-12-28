@@ -20,6 +20,8 @@ Installation needs network access and Electron's install script. If your npm blo
 
 ## A one-minute demo
 
+On first launch in each profile, Oz introduces its abilities. Type **help** or **What can you do?** anytime, or use Settings → **What can Oz do?**. Settings also explains the original prototype and the public edition's boundaries.
+
 1. Type **Brief me**. The gallery calendar and studio email are labeled fictional fixtures. Tasks come from the actual database.
 2. Complete a task and repeat the brief. Add a note using Notes.
 3. Type **Remember that the kiosk is purple**, then **What do you remember about the kiosk?**

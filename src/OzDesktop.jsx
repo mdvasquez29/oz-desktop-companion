@@ -4,6 +4,7 @@ import OzCharacter from './components/OzCharacter/OzCharacter.jsx'
 import { getOzReflex } from './components/OzChat/ozDemoBehavior.js'
 import { stableSpeechState } from './components/OzChat/speechPresentation.js'
 import './OzDesktop.css'
+import help from '../electron/help.json'
 
 const demo = new URLSearchParams(location.search).get('demo') === '1'
 function publishState(payload) {
@@ -201,8 +202,11 @@ function DayPanel({ onClose, showSettings, setShowSettings, companionName }) {
       </header>
       {showSettings ? <div className="oz-settings-panel">
         <h2>Companion</h2>
+        <button type="button" onClick={() => publishState({state:'idle', message:[help.intro, demo ? help.demo : help.local, help.outro].join('\n\n')})}>What can Oz do?</button>
         <p>{demo ? 'Demo · No AI network requests. Email and calendar are fictional. Reminders appear in the app.' : 'Local · No Google account access. Optional model commands: /local or /gemini followed by your question. Only /gemini sends text to Google.'}</p>
         <p>Try “Brief me”, “What’s my name?” or “Remember that I enjoy photography”.</p>
+        <h2>About this project</h2>
+        <p>{help.about}</p>
       </div> : (
         <>
 
