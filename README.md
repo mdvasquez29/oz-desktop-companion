@@ -20,6 +20,18 @@ Installation needs network access and Electron's install script. If your npm blo
 
 ## A one-minute demo
 
+The video demonstration can be reproduced with:
+
+| Command | Result |
+| --- | --- |
+| Hi Oz | Greets the configured profile name (Alex in a fresh demo) |
+| Check connections | Explains simulated services and active local tools |
+| Check my inbox | Shows one fictional email from Jordan at Example Studio |
+| Suggest a reply to email 1 | Shows a labeled preset draft, not an AI-generated reply |
+| Oz dance | Plays the dance animation |
+
+The inbox and draft are deterministic fixtures, not Gmail access. “Send it” sends nothing. Names come from the local profile; use “My name is Taylor” to change yours. No recording user's profile is distributed.
+
 On first launch in each profile, Oz introduces its abilities. Type **help** or **What can you do?** anytime, or use Settings → **What can Oz do?**. Settings also explains the original prototype and the public edition's boundaries.
 
 1. Type **Brief me**. The gallery calendar and studio email are labeled fictional fixtures. Tasks come from the actual database.

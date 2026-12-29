@@ -330,7 +330,8 @@ function ChatBarWindow() {
     const cleanInput = input.trim()
     if (!cleanInput || isThinking) return
 
-    const reflex = cleanInput.startsWith('/') ? null : getOzReflex(cleanInput)
+    const greeting = /^(?:(?:hi|hello|hey)(?:\s+oz)?|oz\s+(?:hi|hello|hey))[.!?,\s]*$/i.test(cleanInput)
+    const reflex = greeting || cleanInput.startsWith('/') ? null : getOzReflex(cleanInput)
     setInput('')
     setIsThinking(true)
     if (reflex) {

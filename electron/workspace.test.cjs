@@ -6,6 +6,21 @@ const os = require('node:os')
 const { openWorkspace } = require('./workspace.cjs')
 const { valid } = require('./validation.cjs')
 
+test('recording email flow is labeled and never contacts a provider', async t => {
+  const {workspace:w} = fixture(t,true,()=>assert.fail('network'))
+  await w.answer('My name is Alex')
+  assert.match(await w.answer('Hi Oz'),/Hi Alex/)
+  await w.answer('My name is Taylor')
+  assert.match(await w.answer('Hi Oz'),/Hi Taylor/)
+  assert.match(await w.answer('Check connections'),/simulated/)
+  assert.match(await w.answer('Check my inbox'),/SIMULATED INBOX/)
+  assert.match(await w.answer('Suggest a reply to email 1'),/Not AI-generated/)
+  assert.match(await w.answer('Suggest a reply to email 1'),/Taylor/)
+  assert.match(await w.answer('Send it'),/no email was sent/)
+  await w.answer('Remember that my recording project is called Aurora')
+  assert.match(await w.answer('What do you remember about Aurora?'),/Aurora/)
+})
+
 test('help describes actual capabilities and the active mode honestly', async t => {
   const {workspace: demo} = fixture(t, true)
   const {workspace: local} = fixture(t, false)

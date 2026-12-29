@@ -50,6 +50,14 @@ function openWorkspace(file, demo, provider = askModel) {
       return provider(model[1].toLowerCase(), model[2], edition)
     }
     const message = normalizeLanguage(stripOzAddress(raw))
+    if (/^(?:hi|hello|hey)(?:\s+oz)?[.!?]*$/i.test(message)) {
+      const name = profile.getCanonical('name')?.fact_value
+      return name ? `Hi ${name}! How can I help?` : 'Hi! What should I call you?'
+    }
+    if (demo && /^(?:check|test|verify)(?: my| all)? connections[.!?]*$/i.test(message)) return 'Demo connection status: Gmail and calendar are simulated. Gemini and Ollama are not called. Local memory, tasks, notes and reminders are active.'
+    if (demo && /\b(?:check|show|read)\b.*\binbox\b/i.test(message)) return 'SIMULATED INBOX · Fictional email 1\nFrom: Jordan at Example Studio\nSubject: Aurora recording\n“Could you share a short preview of Aurora by Friday? A one-minute recording would be perfect.”\n\nTry “Suggest a reply to email 1”. No Gmail account is connected.'
+    if (demo && /\b(?:suggest|draft|write)\b.*\breply\b.*\bemail\s*1\b/i.test(message)) return 'PRESET DEMO DRAFT · Not AI-generated\n\nHi Jordan,\nThanks for checking in! I’ll share a one-minute preview of Aurora by Friday, highlighting Oz’s memory, reminders and animations.\nBest,\n' + (profile.getCanonical('name')?.fact_value || 'Alex') + '\n\nNothing was sent. This is a fictional demonstration.'
+    if (demo && /^(?:yes[, ]+)?send(?: it| email)?[.!?]*$/i.test(message)) return 'Demo only: no email was sent. Live Gmail actions are disabled.'
     if (/^(?:help|what can you do|show help)[?.!]*$/i.test(message)) return [help.intro, demo ? help.demo : help.local, help.outro].join('\n\n')
     const route = routeIntent(understandMessage(message))
     if (route.handler === 'day') {
